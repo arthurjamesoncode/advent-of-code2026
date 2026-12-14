@@ -59,22 +59,49 @@ def part1(input):
   fns = parse(input)
   gettable = set()
   
+  total = 0
   stack = [("0", 0)]
   while len(stack) > 0:
     (string, depth) = stack.pop()
     if depth > 3:
       continue
     
+    if not string in gettable:
+      total += int(string)
+    
     gettable.add(string)
     
     for fn in fns:
       newString = fn(string)
       stack.append((newString, depth + 1))
-  
-  total = 0
-  for x in gettable:
-    total += int(x)
     
   return total
   
 print(part1(input))
+
+def part2(input):
+  fns = parse(input)
+  gettable = set()
+  
+  total = 0
+  stack = ["0"]
+  while len(stack) > 0:
+    string = stack.pop()
+    if len(string) > 4:
+      continue
+    
+    if string in gettable:
+      continue
+    
+    total += int(string)
+    gettable.add(string)
+    
+    for fn in fns:
+      newString = fn(string)
+      stack.append(newString)
+    
+  return total
+
+print(part2(input))
+
+# This one is a nice confidence booster after not being able to figure out an efficient solution for day4
